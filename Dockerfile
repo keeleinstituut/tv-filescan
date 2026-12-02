@@ -5,6 +5,9 @@ FROM node:24-alpine3.23
 ENV APP_ROOT /app
 ENV APP_PORT 80
 
+RUN apk upgrade --no-cache && \
+    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+
 RUN mkdir $APP_ROOT && chown -R node:node $APP_ROOT
 WORKDIR $APP_ROOT
 
